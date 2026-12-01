@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react'
+import { Icon } from '../../components/ui/Icon'
 import { useTranslation } from 'react-i18next'
 import { Carousel } from '../../components/ui/Carousel'
 import { Tag } from '../../components/ui/Tag'
@@ -65,8 +66,8 @@ function CapabilityCard({ cap, animate, count, selected, onToggle }: CardProps) 
         {cap.tags.map((tag) => (
           <Tag key={tag}>{tag}</Tag>
         ))}
-        <span className={`ml-auto text-sm font-medium ${selected ? 'text-cyan' : 'text-fg/80'}`}>
-          {tr('projects.count', { count })} ↓
+        <span className={`ml-auto inline-flex items-center gap-1 text-sm font-medium ${selected ? 'text-cyan' : 'text-fg/80'}`}>
+          {tr('projects.count', { count })} <Icon name="arrow-down" className="size-3.5" />
         </span>
       </div>
       {/* focus ring for the stretched button */}

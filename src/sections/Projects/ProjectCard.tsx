@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { Icon } from '../../components/ui/Icon'
 import { Tag } from '../../components/ui/Tag'
 import { useLang } from '../../hooks/useLang'
 import type { Project } from '../../content/projects'
@@ -37,8 +38,8 @@ export function ProjectCard({ project, onOpen }: Props) {
           {project.stack.slice(0, 4).map((s) => (
             <Tag key={s}>{s}</Tag>
           ))}
-          <span className="ml-auto text-sm font-medium text-fg/80 transition-transform group-hover:translate-x-1">
-            {t('projects.details')} →
+          <span className="ml-auto inline-flex items-center gap-1 text-sm font-medium text-fg/80 transition-transform group-hover:translate-x-1">
+            {t('projects.details')} <Icon name="arrow-right" className="size-3.5" />
           </span>
         </div>
       </div>

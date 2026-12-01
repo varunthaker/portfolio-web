@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { Icon } from '../components/ui/Icon'
 import { Section } from '../components/ui/Section'
 import { profile } from '../content/profile'
 
@@ -30,13 +31,13 @@ export function Contact() {
             {t('contact.email')}
           </button>
           <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>
-            LinkedIn ↗
+            LinkedIn <Icon name="arrow-up-right" className="size-3.5" />
           </a>
           <a href={profile.github} target="_blank" rel="noopener noreferrer" className={linkClass}>
-            GitHub ↗
+            GitHub <Icon name="arrow-up-right" className="size-3.5" />
           </a>
           <a href={profile.xing} target="_blank" rel="noopener noreferrer" className={linkClass}>
-            XING ↗
+            XING <Icon name="arrow-up-right" className="size-3.5" />
           </a>
         </div>
       </div>

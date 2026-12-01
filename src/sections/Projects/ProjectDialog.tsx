@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { Icon } from '../../components/ui/Icon'
 import { useTranslation } from 'react-i18next'
 import { Tag } from '../../components/ui/Tag'
 import { useLang } from '../../hooks/useLang'
@@ -63,11 +64,11 @@ export function ProjectDialog({ project, onClose }: Props) {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`rounded-xl px-5 py-2.5 text-sm font-semibold ${
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-5 py-2.5 text-sm font-semibold ${
                     i === 0 ? 'bg-fg text-bg' : 'border border-border hover:border-cyan'
                   }`}
                 >
-                  {t(`projects.${link.kind}`)} ↗
+                  {t(`projects.${link.kind}`)} <Icon name="arrow-up-right" className="size-3.5" />
                 </a>
               ))}
               <button

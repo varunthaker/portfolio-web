@@ -1,4 +1,5 @@
 import { Children, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Icon } from './Icon'
 import { useTranslation } from 'react-i18next'
 
 type Props = {
@@ -125,10 +126,10 @@ export function Carousel({ label, children, resetKey }: Props) {
           </div>
           <div className="flex gap-2">
             <button type="button" className={btn} onClick={() => step(-1)} aria-label={t('carousel.prev')}>
-              ←
+              <Icon name="arrow-left" className="size-[18px]" />
             </button>
             <button type="button" className={btn} onClick={() => step(1)} aria-label={t('carousel.next')}>
-              →
+              <Icon name="arrow-right" className="size-[18px]" />
             </button>
           </div>
         </div>
