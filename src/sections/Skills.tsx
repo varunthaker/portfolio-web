@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Section } from '../components/ui/Section'
-import { dailyTools, skills } from '../content/skills'
+import { dailyTools, languages, skills } from '../content/skills'
 import { useLang } from '../hooks/useLang'
 
 export function Skills() {
@@ -26,11 +26,18 @@ export function Skills() {
           </article>
         ))}
       </div>
-      <p className="mt-8 text-sm text-muted">
-        <span className="font-mono text-xs uppercase tracking-[0.18em]">{t('skills.tools')}</span>
-        <span className="mx-2">—</span>
-        {dailyTools.join(' · ')}
-      </p>
+      <div className="mt-8 grid gap-2 text-sm text-muted">
+        <p>
+          <span className="font-mono text-xs uppercase tracking-[0.18em]">{t('skills.languages')}</span>
+          <span className="mx-2">—</span>
+          {languages.map((l) => `${tl(l.name)} (${l.level})`).join(' · ')}
+        </p>
+        <p>
+          <span className="font-mono text-xs uppercase tracking-[0.18em]">{t('skills.tools')}</span>
+          <span className="mx-2">—</span>
+          {dailyTools.join(' · ')}
+        </p>
+      </div>
     </Section>
   )
 }

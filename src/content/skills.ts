@@ -33,3 +33,9 @@ export const skills: SkillGroup[] = [
 ]
 
 export const dailyTools = ['Claude Code', 'Cursor', 'GitHub Copilot', 'Git', 'GitHub']
+
+/** Spoken languages with level. */
+export const languages: { name: Localized; level: string }[] = [
+  { name: { en: 'English', de: 'Englisch' }, level: 'C1' },
+  { name: { en: 'German', de: 'Deutsch' }, level: 'B2' },
+]

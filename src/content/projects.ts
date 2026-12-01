@@ -69,7 +69,10 @@ export const projects: Project[] = [
       },
     ],
     stack: ['React', 'TypeScript', 'MUI', 'Supabase', 'PostgreSQL RLS', 'Vercel'],
-    links: [{ kind: 'code', href: 'https://github.com/varunthaker/business-tool' }],
+    links: [
+      { kind: 'live', href: 'https://rechnung.varunthaker.de/' },
+      { kind: 'code', href: 'https://github.com/varunthaker/business-tool' },
+    ],
   },
   {
     id: 'dashboard-rebuild',
