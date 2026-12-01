@@ -25,10 +25,10 @@ export const profile: Profile = {
     de: 'Ich verwandle Geschäftsprobleme in funktionierende, KI-gestützte Produkte.',
   },
   summary: {
-    en: '3+ years with Python, React/TypeScript and Go. Industrial engineer by background — I start with the problem, understand the process behind it, then build the product.',
-    de: 'Über drei Jahre mit Python, React/TypeScript und Go. Wirtschaftsingenieur von Hause aus — ich starte beim Problem, verstehe den Prozess dahinter und baue dann das Produkt.',
+    en: '3+ years with TypeScript/React, Python and Go. Industrial engineer by background — I start with the problem, understand the process behind it, then build the product.',
+    de: 'Über drei Jahre mit TypeScript/React, Python und Go. Wirtschaftsingenieur von Hause aus — ich starte beim Problem, verstehe den Prozess dahinter und baue dann das Produkt.',
   },
-  stackLine: 'Python · React/TypeScript · Go · PostgreSQL · AI Agents · MCP · RAG',
+  stackLine: 'TypeScript/React · Python · Go · PostgreSQL · AI Agents · MCP · RAG',
   emailParts: ['vthakar3', 'gmail.com'],
   linkedin: 'https://www.linkedin.com/in/varun-thaker-0369/',
   github: 'https://github.com/varunthaker',

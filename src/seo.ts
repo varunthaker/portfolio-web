@@ -9,14 +9,14 @@ export const seo: Record<Lang, SeoEntry> = {
   en: {
     title: 'Varun Thaker — Full-Stack & AI Engineer',
     description:
-      'Full-stack engineer (Python, React/TypeScript, Go) building production web apps and the AI agents inside them — MCP servers, RAG and LLM evaluation.',
+      'Full-stack engineer (TypeScript/React, Python, Go) building production web apps and the AI agents inside them — MCP servers, RAG and LLM evaluation.',
     ogImage: '/og-en.png',
     locale: 'en_US',
   },
   de: {
     title: 'Varun Thaker — Full-Stack- & AI-Engineer',
     description:
-      'Full-Stack-Engineer (Python, React/TypeScript, Go): produktive Webanwendungen und die AI-Agents darin — MCP-Server, RAG und LLM-Evaluation.',
+      'Full-Stack-Engineer (TypeScript/React, Python, Go): produktive Webanwendungen und die AI-Agents darin — MCP-Server, RAG und LLM-Evaluation.',
     ogImage: '/og-de.png',
     locale: 'de_DE',
   },

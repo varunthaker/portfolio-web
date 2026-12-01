@@ -8,17 +8,17 @@ export type SkillGroup = {
   more: string[]
 }
 
-// Full-stack first (Python and React are the strongest, Go since ~1 year), then AI.
+// Full-stack first — TypeScript, then Python, then Go — then AI.
 export const skills: SkillGroup[] = [
+  {
+    group: { en: 'Frontend', de: 'Frontend' },
+    core: ['TypeScript', 'React', 'Tailwind CSS'],
+    more: ['JavaScript', 'Node.js', 'Redux', 'Zustand', 'Material UI', 'Fluent UI'],
+  },
   {
     group: { en: 'Backend & Data', de: 'Backend & Daten' },
     core: ['Python', 'FastAPI', 'Go', 'PostgreSQL'],
-    more: ['Gin', 'Django', 'Node.js', 'MySQL', 'MongoDB', 'Supabase', 'Domain-Driven Design', 'REST APIs'],
-  },
-  {
-    group: { en: 'Frontend', de: 'Frontend' },
-    core: ['React', 'TypeScript', 'Tailwind CSS'],
-    more: ['JavaScript', 'Redux', 'Zustand', 'Material UI', 'Fluent UI'],
+    more: ['Gin', 'Django', 'MySQL', 'MongoDB', 'Supabase', 'Domain-Driven Design', 'REST APIs'],
   },
   {
     group: { en: 'AI & LLM', de: 'AI & LLM' },

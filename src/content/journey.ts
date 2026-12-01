@@ -70,8 +70,8 @@ export const journey: Chapter[] = [
     title: { en: 'Full-Stack Engineer', de: 'Fullstack Engineer' },
     place: { en: 'B2B SaaS · business-process platform', de: 'B2B-SaaS · Plattform für Geschäftsprozesse' },
     body: {
-      en: 'Python, React and Go on a B2B business-process platform.',
-      de: 'Python, React und Go auf einer B2B-Plattform für Geschäftsprozesse.',
+      en: 'TypeScript/React, Python and Go on a B2B business-process platform.',
+      de: 'TypeScript/React, Python und Go auf einer B2B-Plattform für Geschäftsprozesse.',
     },
   },
   {
