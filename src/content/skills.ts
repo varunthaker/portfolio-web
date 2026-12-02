@@ -39,3 +39,9 @@ export const languages: { name: Localized; level: string }[] = [
   { name: { en: 'English', de: 'Englisch' }, level: 'C1' },
   { name: { en: 'German', de: 'Deutsch' }, level: 'B2' },
 ]
+
+/** Certifications (no issuer shown, by choice). */
+export const certifications: Localized[] = [
+  { en: 'Six Sigma Green Belt', de: 'Six Sigma Green Belt' },
+  { en: 'ISO 9001 Internal Auditor', de: 'Interner Auditor ISO 9001' },
+]
