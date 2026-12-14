@@ -6,57 +6,52 @@ const MONO = 'JetBrains Mono, monospace'
 export function ProjectVisual({ kind }: { kind: ProjectVisualKind }) {
   return (
     <svg viewBox="0 0 320 160" className="h-full w-full" aria-hidden="true">
-      {kind === 'mcp' && (
+      {kind === 'agent' && (
         <g>
+          {/* orchestrator delegates to three specialist agents; only a human approves the order */}
           {[
-            { x: 50, y: 40, l: 'Claude' },
-            { x: 50, y: 120, l: 'IDE' },
-            { x: 270, y: 40, l: 'process data' },
-            { x: 270, y: 120, l: 'actions' },
+            { x: 52, l: 'forecast' },
+            { x: 132, l: 'planner' },
+            { x: 212, l: 'review' },
           ].map((n) => (
             <g key={n.l}>
-              <path d={`M160 80L${n.x} ${n.y}`} stroke={n.x < 160 ? 'var(--cyan)' : 'var(--violet)'} strokeOpacity="0.6" strokeWidth="1.5" className="anim-dash" />
-              <rect x={n.x - 40} y={n.y - 13} width="80" height="26" rx="6" fill="var(--bg-elev)" stroke={n.x < 160 ? 'var(--cyan)' : 'var(--violet)'} />
-              <text x={n.x} y={n.y + 4} textAnchor="middle" fontFamily={MONO} fontSize="10" fill="var(--fg)">{n.l}</text>
+              <path d={`M132 40L${n.x} 92`} stroke="var(--cyan)" strokeOpacity="0.5" strokeWidth="1.5" className="anim-dash" />
+              <rect x={n.x - 34} y="80" width="68" height="24" rx="6" fill="var(--bg-elev)" stroke="var(--cyan)" />
+              <text x={n.x} y="96" textAnchor="middle" fontFamily={MONO} fontSize="10" fill="var(--fg)">{n.l}</text>
             </g>
           ))}
-          <circle cx="160" cy="80" r="28" fill="var(--bg-elev)" stroke="var(--violet)" strokeWidth="2.5" />
-          <text x="160" y="85" textAnchor="middle" fontFamily={MONO} fontSize="13" fontWeight="600" fill="var(--fg)">MCP</text>
-          <g transform="translate(182 54)" fill="none" stroke="#22c55e" strokeWidth="2">
+          <rect x="82" y="18" width="100" height="26" rx="13" fill="var(--bg-elev)" stroke="var(--violet)" strokeWidth="2" />
+          <text x="132" y="35" textAnchor="middle" fontFamily={MONO} fontSize="11" fill="var(--fg)">orchestrator</text>
+          <path d="M246 92h18" stroke="var(--border)" strokeWidth="1.5" />
+          <circle cx="280" cy="92" r="15" fill="#22c55e" fillOpacity="0.15" stroke="#22c55e" strokeWidth="2" className="anim-pulse" />
+          <path d="M273 92l5 5 9-10" stroke="#22c55e" strokeWidth="2.5" fill="none" />
+          <text x="280" y="124" textAnchor="middle" fontFamily={MONO} fontSize="9" fill="var(--muted)">human</text>
+          <rect x="62" y="128" width="140" height="20" rx="5" fill="none" stroke="var(--border)" strokeDasharray="3 3" />
+          <text x="132" y="142" textAnchor="middle" fontFamily={MONO} fontSize="9" fill="var(--muted)">read · policy · write</text>
+        </g>
+      )}
+      {kind === 'mcp' && (
+        <g>
+          {['Claude', 'Copilot', 'Gemini'].map((l, i) => {
+            const y = 24 + i * 44
+            return (
+              <g key={l}>
+                <path d={`M88 ${y}L132 68`} stroke="var(--cyan)" strokeOpacity="0.6" strokeWidth="1.5" className="anim-dash" />
+                <rect x="14" y={y - 13} width="74" height="26" rx="6" fill="var(--bg-elev)" stroke="var(--cyan)" />
+                <text x="51" y={y + 4} textAnchor="middle" fontFamily={MONO} fontSize="10" fill="var(--fg)">{l}</text>
+              </g>
+            )
+          })}
+          <circle cx="160" cy="68" r="28" fill="var(--bg-elev)" stroke="var(--violet)" strokeWidth="2.5" />
+          <text x="160" y="73" textAnchor="middle" fontFamily={MONO} fontSize="13" fontWeight="600" fill="var(--fg)">MCP</text>
+          <g transform="translate(182 42)" fill="none" stroke="#22c55e" strokeWidth="2">
             <rect x="-7" y="-1" width="14" height="10" rx="2" fill="#22c55e" fillOpacity="0.15" />
             <path d="M-4 -1v-3a4 4 0 0 1 8 0v3" />
           </g>
-        </g>
-      )}
-      {kind === 'waveform' && (
-        <g>
-          {Array.from({ length: 22 }, (_, i) => {
-            const h = 14 + Math.abs(Math.sin(i * 0.9)) * 52
-            return (
-              <rect key={i} x={50 + i * 10} y={80 - h / 2} width="5" height={h} rx="2.5" fill="var(--cyan)" className="anim-wave" style={{ animationDelay: `${(i % 7) * 0.1}s` }} />
-            )
-          })}
-          <text x="160" y="148" textAnchor="middle" fontFamily={MONO} fontSize="11" fill="var(--muted)">
-            „Wie hoch ist die Provision?“
-          </text>
-        </g>
-      )}
-      {kind === 'agent' && (
-        <g>
-          {[
-            { x: 50, y: 40, l: 'stock' },
-            { x: 50, y: 120, l: 'suppliers' },
-            { x: 270, y: 40, l: 'policies.pdf' },
-            { x: 270, y: 120, l: 'orders' },
-          ].map((n) => (
-            <g key={n.l}>
-              <path d={`M160 80L${n.x} ${n.y}`} stroke="var(--cyan)" strokeOpacity="0.5" strokeWidth="1.5" className="anim-dash" />
-              <rect x={n.x - 42} y={n.y - 13} width="84" height="26" rx="6" fill="var(--bg-elev)" stroke="var(--cyan)" />
-              <text x={n.x} y={n.y + 4} textAnchor="middle" fontFamily={MONO} fontSize="10" fill="var(--fg)">{n.l}</text>
-            </g>
-          ))}
-          <circle cx="160" cy="80" r="26" fill="var(--bg-elev)" stroke="var(--violet)" strokeWidth="2" />
-          <text x="160" y="85" textAnchor="middle" fontFamily={MONO} fontSize="12" fill="var(--fg)">agent</text>
+          <path d="M188 68H230" stroke="var(--violet)" strokeOpacity="0.6" strokeWidth="1.5" className="anim-dash" />
+          <rect x="230" y="54" width="74" height="28" rx="6" fill="var(--bg-elev)" stroke="var(--violet)" />
+          <text x="267" y="72" textAnchor="middle" fontFamily={MONO} fontSize="10" fill="var(--fg)">Go API</text>
+          <text x="160" y="150" textAnchor="middle" fontFamily={MONO} fontSize="9" fill="var(--muted)">viewer · contributor · manager · admin</text>
         </g>
       )}
       {kind === 'payments' && (
@@ -89,16 +84,6 @@ export function ProjectVisual({ kind }: { kind: ProjectVisualKind }) {
             <rect x="-30" y="-12" width="60" height="24" rx="4" fill="none" stroke="var(--cyan)" strokeWidth="2" />
             <text y="4" textAnchor="middle" fontFamily={MONO} fontSize="10" fill="var(--cyan)">FINAL</text>
           </g>
-        </g>
-      )}
-      {kind === 'dashboard' && (
-        <g>
-          <rect x="40" y="18" width="240" height="124" rx="10" fill="var(--bg-elev)" stroke="var(--border)" />
-          <rect x="40" y="18" width="52" height="124" rx="10" fill="var(--cyan-soft)" />
-          {[0, 1, 2].map((i) => (
-            <rect key={i} x={106 + i * 58} y="32" width="48" height="30" rx="6" fill="none" stroke="var(--cyan)" strokeOpacity={0.4 + i * 0.25} />
-          ))}
-          <polyline points="108,124 140,104 170,112 200,86 232,92 264,70" fill="none" stroke="var(--violet)" strokeWidth="2.5" strokeLinejoin="round" />
         </g>
       )}
     </svg>

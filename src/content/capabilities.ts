@@ -21,21 +21,21 @@ export const capabilities: Capability[] = [
   },
   {
     id: 'agents',
-    title: { en: 'AI agents & tool calling', de: 'AI-Agents & Tool Calling' },
+    title: { en: 'AI agents & multi-agent systems', de: 'AI-Agents & Multi-Agent-Systeme' },
     body: {
-      en: 'Agents that understand business context and act through tools — with multi-provider model selection and evaluation to pick the right model per agent.',
-      de: 'Agents, die Geschäftskontext verstehen und über Tools handeln — mit Multi-Provider-Model-Selection und Evaluation, um pro Agent das passende Modell zu wählen.',
+      en: 'Agents that understand business context and act through tools — an orchestrator delegating to specialist agents, each with only the tools it needs, calculations in code and a human approving the actions that matter. Plus model selection and evaluation per agent.',
+      de: 'Agents, die Geschäftskontext verstehen und über Tools handeln — ein Orchestrator, der an spezialisierte Agents delegiert, jeder nur mit den Tools, die er braucht, Berechnungen im Code und ein Mensch, der wichtige Aktionen freigibt. Dazu Modellwahl und Evaluation pro Agent.',
     },
     tags: ['Agno', 'LangChain', 'OpenAI', 'Anthropic', 'Gemini', 'Langfuse'],
   },
   {
     id: 'mcp',
-    title: { en: 'MCP servers with secure auth', de: 'MCP-Server mit sicherer Auth' },
+    title: { en: 'MCP servers with role-based access', de: 'MCP-Server mit rollenbasiertem Zugriff' },
     body: {
-      en: 'Model Context Protocol servers that give AI agents structured, permission-scoped access to company data and actions — authenticated via OAuth.',
-      de: 'Model-Context-Protocol-Server, die AI-Agents strukturierten Zugriff mit klaren Berechtigungen auf Unternehmensdaten und -aktionen geben — authentifiziert per OAuth.',
+      en: 'Model Context Protocol servers that let users work with a product from Claude, Copilot or Gemini — signed in via OAuth, with every tool call checked against the user’s role.',
+      de: 'Model-Context-Protocol-Server, über die Nutzer ein Produkt aus Claude, Copilot oder Gemini heraus verwenden — angemeldet per OAuth, jeder Tool-Aufruf gegen die Rolle des Nutzers geprüft.',
     },
-    tags: ['MCP', 'OAuth 2.1', 'Tool calling'],
+    tags: ['MCP', 'OAuth 2.1', 'RBAC', 'Tool calling'],
   },
   {
     id: 'rag-voice',
