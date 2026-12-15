@@ -76,5 +76,16 @@ const redirect = `<!doctype html>
 </html>
 `
 await writeFile(path.join(dist, 'index.html'), redirect)
+
+// Sitemap: both language pages, each listing its alternates.
+const links = LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE_URL}/${l}/" />`).join('\n')
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${LANGS.map((l) => `  <url>\n    <loc>${SITE_URL}/${l}/</loc>\n${links}\n  </url>`).join('\n')}
+</urlset>
+`
+await writeFile(path.join(dist, 'sitemap.xml'), sitemap)
+await writeFile(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`)
+console.log('wrote sitemap.xml and robots.txt')
 await rm(path.join(root, 'dist-ssr'), { recursive: true, force: true })
 console.log('wrote root redirect page')

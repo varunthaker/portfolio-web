@@ -1,7 +1,7 @@
 import type { Lang } from './content/types'
 
-/** Public origin, used for canonical and Open Graph URLs. Set VITE_SITE_URL once a custom domain exists. */
-export const SITE_URL: string = (import.meta.env.VITE_SITE_URL ?? 'https://varun-thaker.vercel.app').replace(/\/$/, '')
+/** Public origin, used for canonical, hreflang, Open Graph and the sitemap. www.varunthaker.de redirects here. */
+export const SITE_URL: string = (import.meta.env.VITE_SITE_URL ?? 'https://varunthaker.de').replace(/\/$/, '')
 
 export type SeoEntry = { title: string; description: string; ogImage: string; locale: string }
 
